@@ -4,7 +4,7 @@
         {
             "type": "shell",
             "label": "build",
-            "command": "make build",
+            "command": "task build",
             "group": "build",
             "problemMatcher": [
                 "$go"
