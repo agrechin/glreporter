@@ -5,6 +5,8 @@ version: 2
 updates:
   - package-ecosystem: gomod
     directory: /
+    cooldown:
+      default-days: 7
     schedule:
       interval: semiannually
     open-pull-requests-limit: 1
@@ -13,6 +15,8 @@ updates:
       - dependabot
   - package-ecosystem: github-actions
     directory: /
+    cooldown:
+      default-days: 7
     schedule:
       interval: semiannually
     labels:
