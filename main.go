@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/andreygrechin/glreporter/cmd"
+	"github.com/agrechin/glreporter/cmd"
 )
 
 var (

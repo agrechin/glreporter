@@ -2,7 +2,7 @@
 
 glreporter is the CLI tool to fetch information from GitLab groups and projects.
 
-[![license](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/andreygrechin/glreporter/blob/main/LICENSE)
+[![license](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/agrechin/glreporter/blob/main/LICENSE)
 
 ## Features
 
@@ -17,7 +17,7 @@ glreporter is the CLI tool to fetch information from GitLab groups and projects.
 ### go install
 
 ```shell
-go install github.com/andreygrechin/glreporter@latest
+go install github.com/agrechin/glreporter@latest
 ```
 
 ### Homebrew tap
@@ -25,7 +25,7 @@ go install github.com/andreygrechin/glreporter@latest
 You may also install the latest version of glreporter using the Homebrew tap:
 
 ```shell
-brew install andreygrechin/tap/glreporter
+brew install agrechin/tap/glreporter
 
 # to update, run
 brew update
@@ -34,7 +34,7 @@ brew upgrade glreporter
 
 ### Manually
 
-Download the pre-compiled binaries from [the releases page](https://github.com/andreygrechin/glreporter/releases/) and copy them to a desired location.
+Download the pre-compiled binaries from [the releases page](https://github.com/agrechin/glreporter/releases/) and copy them to a desired location.
 
 ## Usage
 

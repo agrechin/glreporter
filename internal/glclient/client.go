@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/andreygrechin/glreporter/internal/worker"
+	"github.com/agrechin/glreporter/internal/worker"
 	gitlab "gitlab.com/gitlab-org/api/client-go"
 )
 

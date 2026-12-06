@@ -4,8 +4,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/andreygrechin/glreporter/internal/glclient"
-	"github.com/andreygrechin/glreporter/internal/output"
+	"github.com/agrechin/glreporter/internal/glclient"
+	"github.com/agrechin/glreporter/internal/output"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	gitlab "gitlab.com/gitlab-org/api/client-go"

@@ -107,4 +107,4 @@ release:
   replace_existing_draft: true
   name_template: "glreporter v{{ .Version }}"
   footer: |
-    **Full Changelog**: https://github.com/andreygrechin/glreporter/compare/{{ .PreviousTag }}...{{ .Tag }}
+    **Full Changelog**: https://github.com/agrechin/glreporter/compare/{{ .PreviousTag }}...{{ .Tag }}

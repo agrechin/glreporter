@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/andreygrechin/glreporter/internal/worker"
+	"github.com/agrechin/glreporter/internal/worker"
 )
 
 func TestWorkerPool(t *testing.T) {

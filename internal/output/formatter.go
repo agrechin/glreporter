@@ -10,7 +10,7 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/andreygrechin/glreporter/internal/glclient"
+	"github.com/agrechin/glreporter/internal/glclient"
 	"github.com/jedib0t/go-pretty/v6/table"
 	"github.com/jedib0t/go-pretty/v6/text"
 	gitlab "gitlab.com/gitlab-org/api/client-go"

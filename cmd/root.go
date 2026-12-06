@@ -6,8 +6,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/andreygrechin/glreporter/internal/glclient"
-	"github.com/andreygrechin/glreporter/internal/output"
+	"github.com/agrechin/glreporter/internal/glclient"
+	"github.com/agrechin/glreporter/internal/output"
 	"github.com/briandowns/spinner"
 	"github.com/spf13/cobra"
 )

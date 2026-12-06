@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/andreygrechin/glreporter/internal/glclient"
+	"github.com/agrechin/glreporter/internal/glclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	gitlab "gitlab.com/gitlab-org/api/client-go"

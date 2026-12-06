@@ -1,4 +1,4 @@
-module github.com/andreygrechin/glreporter
+module github.com/agrechin/glreporter
 
 go 1.24.4
 
