@@ -288,7 +288,7 @@ func (c *Client) GetProjectsRecursively(groupID string) ([]*gitlab.Project, erro
 	}
 
 	// Use a map to track unique projects by ID
-	projectMap := make(map[int]*gitlab.Project)
+	projectMap := make(map[int64]*gitlab.Project)
 
 	var (
 		wg    sync.WaitGroup
@@ -375,7 +375,7 @@ func (c *Client) GetGroupAccessTokensRecursively(
 	for _, group := range groups {
 		wg.Add(1)
 
-		groupID := strconv.Itoa(group.ID)
+		groupID := strconv.FormatInt(group.ID, 10)
 		groupCopy := group
 
 		c.pool.Submit(func() {
@@ -440,7 +440,7 @@ func (c *Client) GetProjectAccessTokensRecursively(
 	for _, project := range projects {
 		wg.Add(1)
 
-		projectID := strconv.Itoa(project.ID)
+		projectID := strconv.FormatInt(project.ID, 10)
 
 		c.pool.Submit(func() {
 			defer wg.Done()
@@ -493,7 +493,7 @@ func (c *Client) GetPipelineTriggersRecursively(groupID string) ([]*PipelineTrig
 	for _, project := range projects {
 		wg.Add(1)
 
-		projectID := strconv.Itoa(project.ID)
+		projectID := strconv.FormatInt(project.ID, 10)
 
 		c.pool.Submit(func() {
 			defer wg.Done()
@@ -551,7 +551,7 @@ func (c *Client) GetProjectVariablesRecursively(groupID string) ([]*ProjectVaria
 	for _, project := range projects {
 		wg.Add(1)
 
-		projectID := strconv.Itoa(project.ID)
+		projectID := strconv.FormatInt(project.ID, 10)
 		projectCopy := project
 
 		c.pool.Submit(func() {
@@ -611,7 +611,7 @@ func (c *Client) GetGroupVariablesRecursively(groupID string) ([]*GroupVariableW
 	for _, group := range groups {
 		wg.Add(1)
 
-		groupID := strconv.Itoa(group.ID)
+		groupID := strconv.FormatInt(group.ID, 10)
 		groupCopy := group
 
 		c.pool.Submit(func() {
@@ -716,7 +716,7 @@ func (c *Client) fetchSubgroups(parentID string, groups *[]*gitlab.Group, mu *sy
 		for _, subgroup := range subgroups {
 			wg.Add(1)
 
-			subgroupID := strconv.Itoa(subgroup.ID)
+			subgroupID := strconv.FormatInt(subgroup.ID, 10)
 
 			c.pool.Submit(func() {
 				defer wg.Done()

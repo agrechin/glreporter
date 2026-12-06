@@ -135,7 +135,7 @@ func TestGetGroupsRecursively(t *testing.T) {
 		assert.Len(t, groups, 4)
 
 		// Verify all groups are present
-		groupIDs := make(map[int]bool)
+		groupIDs := make(map[int64]bool)
 		for _, g := range groups {
 			groupIDs[g.ID] = true
 		}
@@ -158,7 +158,7 @@ func TestGetGroupsRecursively(t *testing.T) {
 
 		// Create many subgroups to test pagination
 		var page1Groups []*gitlab.Group
-		for i := 2; i <= 51; i++ {
+		for i := int64(2); i <= 51; i++ {
 			page1Groups = append(page1Groups, &gitlab.Group{
 				ID:       i,
 				Name:     fmt.Sprintf("sub-group-%d", i),
@@ -167,7 +167,7 @@ func TestGetGroupsRecursively(t *testing.T) {
 		}
 
 		var page2Groups []*gitlab.Group
-		for i := 52; i <= 75; i++ {
+		for i := int64(52); i <= 75; i++ {
 			page2Groups = append(page2Groups, &gitlab.Group{
 				ID:       i,
 				Name:     fmt.Sprintf("sub-group-%d", i),
@@ -192,9 +192,9 @@ func TestGetGroupsRecursively(t *testing.T) {
 			Times(1)
 
 		// Each subgroup has no children
-		for i := 2; i <= 75; i++ {
+		for i := int64(2); i <= 75; i++ {
 			mockClient.MockGroups.EXPECT().
-				ListSubGroups(strconv.Itoa(i), gomock.Any()).
+				ListSubGroups(strconv.FormatInt(i, 10), gomock.Any()).
 				Return([]*gitlab.Group{}, &gitlab.Response{}, nil).
 				AnyTimes()
 		}
@@ -404,7 +404,7 @@ func TestGetProjectsRecursively(t *testing.T) {
 		assert.Len(t, projects, 2)
 
 		// Verify both projects are present
-		projectIDs := make(map[int]bool)
+		projectIDs := make(map[int64]bool)
 		for _, p := range projects {
 			projectIDs[p.ID] = true
 		}
