@@ -33,6 +33,28 @@ const (
 	defaultTextPlaceholder string = "N/A"
 	defaultTimeFormat      string = "2006-01-02 15:04:05Z"
 	excludedFieldName      string = "value"
+
+	// Table column headers.
+	headerID                = "ID"
+	headerName              = "Name"
+	headerFullPath          = "Full Path"
+	headerPathWithNamespace = "Path with Namespace"
+	headerGroupPath         = "Group Path"
+	headerTokenName         = "Token Name"
+	headerScopes            = "Scopes"
+	headerActive            = "Active"
+	headerExpiresAt         = "Expires At"
+	headerProjectPath       = "Project Path"
+	headerDescription       = "Description"
+	headerOwner             = "Owner"
+	headerLastUsed          = "Last Used"
+	headerKey               = "Key"
+	headerType              = "Type"
+	headerProtected         = "Protected"
+	headerMasked            = "Masked"
+	headerEnvironment       = "Environment"
+	headerSource            = "Source"
+	headerPath              = "Path"
 )
 
 type Formatter interface {
@@ -64,7 +86,7 @@ type TableFormatter struct{}
 func (f *TableFormatter) FormatGroups(groups []*gitlab.Group) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"ID", "Name", "Full Path"})
+	t.AppendHeader(table.Row{headerID, headerName, headerFullPath})
 
 	for _, group := range groups {
 		fullPathLink := text.Hyperlink(group.WebURL, group.FullPath)
@@ -79,7 +101,7 @@ func (f *TableFormatter) FormatGroups(groups []*gitlab.Group) error {
 func (f *TableFormatter) FormatProjects(projects []*gitlab.Project) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"ID", "Name", "Path with Namespace"})
+	t.AppendHeader(table.Row{headerID, headerName, headerPathWithNamespace})
 
 	for _, project := range projects {
 		pathLink := text.Hyperlink(project.WebURL, project.PathWithNamespace)
@@ -94,7 +116,7 @@ func (f *TableFormatter) FormatProjects(projects []*gitlab.Project) error {
 func (f *TableFormatter) FormatGroupAccessTokens(tokens []*glclient.GroupAccessTokenWithGroup) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"Group Path", "Token Name", "Scopes", "Active", "Expires At"})
+	t.AppendHeader(table.Row{headerGroupPath, headerTokenName, headerScopes, headerActive, headerExpiresAt})
 
 	for _, token := range tokens {
 		expiresAt := defaultExpiresAtText
@@ -116,7 +138,7 @@ func (f *TableFormatter) FormatGroupAccessTokens(tokens []*glclient.GroupAccessT
 func (f *TableFormatter) FormatProjectAccessTokens(tokens []*glclient.ProjectAccessTokenWithProject) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"Project Path", "Token Name", "Scopes", "Active", "Expires At"})
+	t.AppendHeader(table.Row{headerProjectPath, headerTokenName, headerScopes, headerActive, headerExpiresAt})
 
 	for _, token := range tokens {
 		expiresAt := defaultExpiresAtText
@@ -138,7 +160,7 @@ func (f *TableFormatter) FormatProjectAccessTokens(tokens []*glclient.ProjectAcc
 func (f *TableFormatter) FormatPipelineTriggers(triggers []*glclient.PipelineTriggerWithProject) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"Project Path", "Description", "Owner", "Last Used"})
+	t.AppendHeader(table.Row{headerProjectPath, headerDescription, headerOwner, headerLastUsed})
 
 	for _, trigger := range triggers {
 		owner := defaultTextPlaceholder
@@ -165,7 +187,7 @@ func (f *TableFormatter) FormatPipelineTriggers(triggers []*glclient.PipelineTri
 func (f *TableFormatter) FormatProjectVariables(variables []*glclient.ProjectVariableWithProject, _ bool) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"Project Path", "Key", "Type", "Protected", "Masked", "Environment"})
+	t.AppendHeader(table.Row{headerProjectPath, headerKey, headerType, headerProtected, headerMasked, headerEnvironment})
 
 	for _, variable := range variables {
 		projectURL := variable.ProjectWebURL + "/-/settings/ci_cd#js-cicd-variables-settings"
@@ -189,7 +211,7 @@ func (f *TableFormatter) FormatProjectVariables(variables []*glclient.ProjectVar
 func (f *TableFormatter) FormatGroupVariables(variables []*glclient.GroupVariableWithGroup, _ bool) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"Group Path", "Key", "Type", "Protected", "Masked", "Environment"})
+	t.AppendHeader(table.Row{headerGroupPath, headerKey, headerType, headerProtected, headerMasked, headerEnvironment})
 
 	for _, variable := range variables {
 		groupURL := variable.GroupWebURL + "/-/settings/ci_cd#ci-variables"
@@ -213,7 +235,9 @@ func (f *TableFormatter) FormatGroupVariables(variables []*glclient.GroupVariabl
 func (f *TableFormatter) FormatUnifiedVariables(variables []*glclient.VariableWithSource, _ bool) error {
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"Source", "Path", "Key", "Type", "Protected", "Masked", "Environment"})
+	t.AppendHeader(table.Row{
+		headerSource, headerPath, headerKey, headerType, headerProtected, headerMasked, headerEnvironment,
+	})
 
 	for _, variable := range variables {
 		var url string
@@ -583,17 +607,16 @@ func (f *CSVFormatter) FormatUnifiedVariables(variables []*glclient.VariableWith
 	return nil
 }
 
-func getCSVHeaders(v interface{}, includeValues ...bool) []string {
+func getCSVHeaders(v any, includeValues ...bool) []string {
 	var headers []string
 	skipValue := len(includeValues) > 0 && !includeValues[0]
 
 	val := reflect.ValueOf(v).Elem()
 	typ := val.Type()
 
-	for i := range typ.NumField() {
-		field := typ.Field(i)
+	for field := range typ.Fields() {
 		if field.Anonymous {
-			if field.Type.Kind() == reflect.Ptr {
+			if field.Type.Kind() == reflect.Pointer {
 				// Create a zero value of the embedded type to extract headers
 				embeddedType := field.Type.Elem()
 				embeddedVal := reflect.New(embeddedType)
@@ -622,7 +645,7 @@ func getCSVHeaders(v interface{}, includeValues ...bool) []string {
 	return headers
 }
 
-func getCSVRow(v interface{}, includeValues ...bool) []string {
+func getCSVRow(v any, includeValues ...bool) []string {
 	var row []string
 	skipValue := len(includeValues) > 0 && !includeValues[0]
 
@@ -633,7 +656,7 @@ func getCSVRow(v interface{}, includeValues ...bool) []string {
 		field := typ.Field(i)
 		fieldValue := val.Field(i)
 		if field.Anonymous {
-			if field.Type.Kind() == reflect.Ptr {
+			if field.Type.Kind() == reflect.Pointer {
 				// getEmbeddedCSVRow handles nil pointers correctly
 				row = append(row, getEmbeddedCSVRow(fieldValue, includeValues...)...)
 			}

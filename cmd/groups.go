@@ -10,7 +10,7 @@ import (
 )
 
 var groupsCmd = &cobra.Command{
-	Use:   "groups",
+	Use:   groupsCmdName,
 	Short: "Fetches and displays information about groups",
 	Long: `Fetches and displays information about GitLab groups. If a group ID is provided,
 it will fetch all groups and subgroups starting from that group.

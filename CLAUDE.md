@@ -2,23 +2,25 @@
 
 ## Build & Test Commands
 
-- Build Go projects: `make build`
-- Run tests: `make test`
+- Tasks are defined in `Taskfile.yaml` ([Task](https://taskfile.dev)); list them with `task --list`
+- Build: `task build` (binary in `.build/bin/`)
+- Run tests: `task test` (`task test:race` with the race detector)
 - Run specific test: `go test -run TestName ./path/to/package`
-- Run tests with coverage: `go test -cover ./...`
-- Run linting: `make lint`
-- Format code: `make format`
+- Coverage report: `task test:cover` (HTML report in `.build/coverage/`)
+- Run linting: `task lint`
+- Format code: `task format`
+- Security checks: `task security` (gosec + govulncheck for every release target)
+- Full CI / pre-push gate: `task check` (install the pre-push hook with `task hooks:install`)
 - Run code generation: `go generate ./...`
-- Coverage report: `make coverage-report` (or `make coverage-report-html` for HTML output)
-- On completion, use formatting (`make format`), tests (`make test`), and code generation (`go generate ./...`)
+- On completion, use formatting (`task format`), code generation (`go generate ./...`), and the full gate (`task check`)
 - Never commit without running completion sequence
 
 ## Important Workflow Notes
 
 - Always run tests, format, and linter
-- For linter use `make lint`
+- For linter use `task lint`
 - Run tests, format, and linter after making significant changes to verify functionality
-- Go version: 1.24+
+- Go version: 1.27+ (the exact toolchain is pinned by the `go` directive in `go.mod`)
 - Don't add "Generated with Claude Code" or "Co-Authored-By: Claude" to commit messages or PRs
 - Do not include "Test plan" sections in PR descriptions
 - Do not add comments that describe changes, progress, or historical modifications. Avoid comments like "new function," "added test," "now we changed this," or "previously used X, now using Y." Comments should only describe the current state and purpose of the code, not its history or evolution.
@@ -45,7 +47,7 @@
   - Maintain focus on a single responsibility per function
 - Comment style: in-function comments should be lowercase sentences
 - Code width: keep lines under 120 characters when possible
-- Format: Use `make format`
+- Format: Use `task format`
 - Use existing structs from lower-level packages directly, don't duplicate them
   - When a struct is already defined in a lower-level package, use it directly instead of creating a duplicate definition
 - Never add comments explaining what interface a struct implements - this is client-side concern

@@ -171,12 +171,12 @@ Every operation that might take time accepts a context. This enables cancellatio
 ### Running tests
 
 ```bash
-go test ./...                      # All tests
-go test ./pkg/repository/...       # Specific package
-go test -run TestSpecificName      # Specific test
-go test -cover ./...               # Run tests with coverage
-go test -coverprofile=coverage.out # Generate coverage profile
-go tool cover -html=coverage.out   # View coverage report in browser
+task test                          # All tests
+task test:race                     # All tests with the race detector
+task test:cover                    # Coverage summary + HTML report in .build/coverage/
+task check                         # Full CI gate: lint, tests, race, security, build
+go test ./internal/glclient/...    # Specific package
+go test -run TestSpecificName ./... # Specific test
 ```
 
 ### Writing tests

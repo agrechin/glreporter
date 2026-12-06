@@ -38,6 +38,9 @@ var RootCmd = &cobra.Command{
 const (
 	spinnerDelay   = 100
 	spinnerCharSet = 11
+
+	groupsCmdName   = "groups"
+	projectsCmdName = "projects"
 )
 
 // Execute adds all child commands to the root command and sets flags appropriately.

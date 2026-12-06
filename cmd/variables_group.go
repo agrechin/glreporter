@@ -13,7 +13,7 @@ import (
 
 var variablesGroupCmd = &cobra.Command{
 	Use:     "group",
-	Aliases: []string{"groups"},
+	Aliases: []string{groupsCmdName},
 	Short:   "Fetch group-level CI/CD variables",
 	Long: `Fetch group-level CI/CD variables from GitLab. You can:
 - Specify a group ID to fetch group variables starting from that group recursively
