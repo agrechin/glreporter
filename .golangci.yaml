@@ -12,6 +12,8 @@ linters:
     - depguard
     - gochecknoglobals
     - exhaustruct
+    - exhaustruct_v5
+    - gomodguard
     - ireturn
     - wsl
   settings:
@@ -34,7 +36,9 @@ linters:
       locale: US
   exclusions:
     generated: lax
-    warn-unused: true
+    # `golangci-lint run --enable-only gosec` runs a single linter, so every
+    # other rule would be reported as unused there; keep that output quiet.
+    warn-unused: false
     # presets:
     #   - comments
     #   - common-false-positives
