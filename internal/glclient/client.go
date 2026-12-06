@@ -207,18 +207,16 @@ func (c *Client) GetGroupsRecursively(groupID string) ([]*gitlab.Group, error) {
 		fmt.Printf("DEBUG: starting recursive group fetch for group ID %s\n", groupID)
 	}
 
-	var (
-		groups []*gitlab.Group
-		mu     sync.Mutex
-		wg     sync.WaitGroup
-	)
-
 	rootGroup, _, err := c.client.Groups.GetGroup(groupID, nil)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get root group: %w", err)
 	}
 
-	groups = append(groups, rootGroup)
+	var (
+		groups = []*gitlab.Group{rootGroup}
+		mu     sync.Mutex
+		wg     sync.WaitGroup
+	)
 
 	wg.Add(1)
 	c.pool.Submit(func() {
@@ -242,10 +240,8 @@ func (c *Client) GetAllGroups() ([]*gitlab.Group, error) {
 	}
 
 	opt := &gitlab.ListGroupsOptions{
-		ListOptions: gitlab.ListOptions{
-			PerPage: maxPageSize,
-			Page:    1,
-		},
+		PerPage: maxPageSize,
+		Page:    1,
 	}
 
 	var allGroups []*gitlab.Group
@@ -639,10 +635,8 @@ func (c *Client) listTokensForGroup(
 	}
 
 	opt := &gitlab.ListGroupAccessTokensOptions{
-		ListOptions: gitlab.ListOptions{
-			PerPage: maxPageSize,
-			Page:    1,
-		},
+		PerPage: maxPageSize,
+		Page:    1,
 	}
 
 	if !includeInactive {
@@ -689,10 +683,8 @@ func (c *Client) listTokensForGroup(
 
 func (c *Client) fetchSubgroups(parentID string, groups *[]*gitlab.Group, mu *sync.Mutex, wg *sync.WaitGroup) {
 	opt := &gitlab.ListSubGroupsOptions{
-		ListOptions: gitlab.ListOptions{
-			PerPage: maxPageSize,
-			Page:    1,
-		},
+		PerPage: maxPageSize,
+		Page:    1,
 	}
 
 	for {
@@ -734,10 +726,8 @@ func (c *Client) fetchSubgroups(parentID string, groups *[]*gitlab.Group, mu *sy
 
 func (c *Client) fetchProjectsForGroupWithDedupe(groupID string) ([]*gitlab.Project, error) {
 	opt := &gitlab.ListGroupProjectsOptions{
-		ListOptions: gitlab.ListOptions{
-			PerPage: maxPageSize,
-			Page:    1,
-		},
+		PerPage: maxPageSize,
+		Page:    1,
 	}
 
 	var allProjects []*gitlab.Project
@@ -797,10 +787,8 @@ func (c *Client) listTokensForProject(
 	var allTokens []*ProjectAccessTokenWithProject
 
 	opt := &gitlab.ListProjectAccessTokensOptions{
-		ListOptions: gitlab.ListOptions{
-			PerPage: maxPageSize,
-			Page:    1,
-		},
+		PerPage: maxPageSize,
+		Page:    1,
 	}
 
 	if !includeInactive {

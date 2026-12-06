@@ -10,7 +10,7 @@ import (
 )
 
 var projectsCmd = &cobra.Command{
-	Use:   "projects",
+	Use:   projectsCmdName,
 	Short: "Fetches and displays information about projects",
 	Long: `Fetches and displays information about GitLab projects. If a group ID is provided,
 it will fetch all projects from that group and its subgroups.

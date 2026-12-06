@@ -214,10 +214,8 @@ func TestGetGroupsRecursively(t *testing.T) {
 
 		mockClient.MockGroups.EXPECT().
 			ListGroups(&gitlab.ListGroupsOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: 50,
-					Page:    1,
-				},
+				PerPage: 50,
+				Page:    1,
 			}).
 			Return(allGroups, &gitlab.Response{}, nil)
 
@@ -257,20 +255,16 @@ func TestGetAllGroups(t *testing.T) {
 		// First page
 		mockClient.MockGroups.EXPECT().
 			ListGroups(&gitlab.ListGroupsOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: 50,
-					Page:    1,
-				},
+				PerPage: 50,
+				Page:    1,
 			}).
 			Return(page1Groups, &gitlab.Response{NextPage: 2}, nil)
 
 		// Second page
 		mockClient.MockGroups.EXPECT().
 			ListGroups(&gitlab.ListGroupsOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: 50,
-					Page:    2,
-				},
+				PerPage: 50,
+				Page:    2,
 			}).
 			Return(page2Groups, &gitlab.Response{NextPage: 0}, nil)
 
@@ -287,10 +281,8 @@ func TestGetAllGroups(t *testing.T) {
 
 		mockClient.MockGroups.EXPECT().
 			ListGroups(&gitlab.ListGroupsOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: 50,
-					Page:    1,
-				},
+				PerPage: 50,
+				Page:    1,
 			}).
 			Return(nil, nil, errAPI)
 
@@ -455,22 +447,18 @@ func TestGetGroupAccessTokens(t *testing.T) {
 		expiresAt2 := gitlab.ISOTime(time.Now().Add(60 * 24 * time.Hour))
 
 		token1 := &gitlab.GroupAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:        1,
-				Name:      "token-1",
-				Active:    true,
-				ExpiresAt: &expiresAt1,
-			},
+			ID:          1,
+			Name:        "token-1",
+			Active:      true,
+			ExpiresAt:   &expiresAt1,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
 		token2 := &gitlab.GroupAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:        2,
-				Name:      "token-2",
-				Active:    true,
-				ExpiresAt: &expiresAt2,
-			},
+			ID:          2,
+			Name:        "token-2",
+			Active:      true,
+			ExpiresAt:   &expiresAt2,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
@@ -481,8 +469,8 @@ func TestGetGroupAccessTokens(t *testing.T) {
 		activeState := gitlab.AccessTokenState("active")
 		mockClient.MockGroupAccessTokens.EXPECT().
 			ListGroupAccessTokens("1", &gitlab.ListGroupAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.GroupAccessToken{token1, token2}, &gitlab.Response{}, nil)
 
@@ -508,20 +496,16 @@ func TestGetGroupAccessTokens(t *testing.T) {
 		}
 
 		activeToken := &gitlab.GroupAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     1,
-				Name:   "active-token",
-				Active: true,
-			},
+			ID:          1,
+			Name:        "active-token",
+			Active:      true,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
 		inactiveToken := &gitlab.GroupAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     2,
-				Name:   "inactive-token",
-				Active: false,
-			},
+			ID:          2,
+			Name:        "inactive-token",
+			Active:      false,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
@@ -531,7 +515,7 @@ func TestGetGroupAccessTokens(t *testing.T) {
 
 		mockClient.MockGroupAccessTokens.EXPECT().
 			ListGroupAccessTokens("1", &gitlab.ListGroupAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
+				PerPage: 50, Page: 1,
 			}).
 			Return([]*gitlab.GroupAccessToken{activeToken, inactiveToken}, &gitlab.Response{}, nil)
 
@@ -573,20 +557,16 @@ func TestGetGroupAccessTokensRecursively(t *testing.T) {
 		}
 
 		rootToken := &gitlab.GroupAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     1,
-				Name:   "root-token",
-				Active: true,
-			},
+			ID:          1,
+			Name:        "root-token",
+			Active:      true,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
 		subToken := &gitlab.GroupAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     2,
-				Name:   "sub-token",
-				Active: true,
-			},
+			ID:          2,
+			Name:        "sub-token",
+			Active:      true,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
@@ -608,15 +588,15 @@ func TestGetGroupAccessTokensRecursively(t *testing.T) {
 
 		mockClient.MockGroupAccessTokens.EXPECT().
 			ListGroupAccessTokens("1", &gitlab.ListGroupAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.GroupAccessToken{rootToken}, &gitlab.Response{}, nil)
 
 		mockClient.MockGroupAccessTokens.EXPECT().
 			ListGroupAccessTokens("2", &gitlab.ListGroupAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.GroupAccessToken{subToken}, &gitlab.Response{}, nil)
 
@@ -648,11 +628,9 @@ func TestGetProjectAccessTokens(t *testing.T) {
 		}
 
 		token := &gitlab.ProjectAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     1,
-				Name:   "project-token",
-				Active: true,
-			},
+			ID:          1,
+			Name:        "project-token",
+			Active:      true,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
@@ -663,8 +641,8 @@ func TestGetProjectAccessTokens(t *testing.T) {
 		activeState := "active"
 		mockClient.MockProjectAccessTokens.EXPECT().
 			ListProjectAccessTokens("1", &gitlab.ListProjectAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.ProjectAccessToken{token}, &gitlab.Response{}, nil)
 
@@ -692,21 +670,17 @@ func TestGetProjectAccessTokens(t *testing.T) {
 		}
 
 		activeToken := &gitlab.ProjectAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     1,
-				Name:   "active-token",
-				Active: true,
-			},
+			ID:          1,
+			Name:        "active-token",
+			Active:      true,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
 		// This inactive token should be filtered out
 		inactiveToken := &gitlab.ProjectAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     2,
-				Name:   "inactive-token",
-				Active: false,
-			},
+			ID:          2,
+			Name:        "inactive-token",
+			Active:      false,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
@@ -717,8 +691,8 @@ func TestGetProjectAccessTokens(t *testing.T) {
 		activeState := "active"
 		mockClient.MockProjectAccessTokens.EXPECT().
 			ListProjectAccessTokens("1", &gitlab.ListProjectAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.ProjectAccessToken{activeToken, inactiveToken}, &gitlab.Response{}, nil)
 
@@ -756,20 +730,16 @@ func TestGetProjectAccessTokensRecursively(t *testing.T) {
 		}
 
 		token1 := &gitlab.ProjectAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     1,
-				Name:   "token-1",
-				Active: true,
-			},
+			ID:          1,
+			Name:        "token-1",
+			Active:      true,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
 		token2 := &gitlab.ProjectAccessToken{
-			PersonalAccessToken: gitlab.PersonalAccessToken{
-				ID:     2,
-				Name:   "token-2",
-				Active: true,
-			},
+			ID:          2,
+			Name:        "token-2",
+			Active:      true,
 			AccessLevel: gitlab.MaintainerPermissions,
 		}
 
@@ -792,15 +762,15 @@ func TestGetProjectAccessTokensRecursively(t *testing.T) {
 
 		mockClient.MockProjectAccessTokens.EXPECT().
 			ListProjectAccessTokens("1", &gitlab.ListProjectAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.ProjectAccessToken{token1}, &gitlab.Response{}, nil)
 
 		mockClient.MockProjectAccessTokens.EXPECT().
 			ListProjectAccessTokens("2", &gitlab.ListProjectAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.ProjectAccessToken{token2}, &gitlab.Response{}, nil)
 
@@ -828,10 +798,8 @@ func TestGetProjectAccessTokensRecursively(t *testing.T) {
 
 		mockClient.MockGroups.EXPECT().
 			ListGroups(&gitlab.ListGroupsOptions{
-				ListOptions: gitlab.ListOptions{
-					PerPage: 50,
-					Page:    1,
-				},
+				PerPage: 50,
+				Page:    1,
 			}).
 			Return(allGroups, &gitlab.Response{}, nil)
 
@@ -858,8 +826,8 @@ func TestGetProjectAccessTokensRecursively(t *testing.T) {
 		activeState := "active"
 		mockClient.MockProjectAccessTokens.EXPECT().
 			ListProjectAccessTokens("10", &gitlab.ListProjectAccessTokensOptions{
-				ListOptions: gitlab.ListOptions{PerPage: 50, Page: 1},
-				State:       &activeState,
+				PerPage: 50, Page: 1,
+				State: &activeState,
 			}).
 			Return([]*gitlab.ProjectAccessToken{}, &gitlab.Response{}, nil)
 

@@ -13,7 +13,7 @@ import (
 
 var variablesProjectCmd = &cobra.Command{
 	Use:     "project",
-	Aliases: []string{"projects"},
+	Aliases: []string{projectsCmdName},
 	Short:   "Fetch project-level CI/CD variables",
 	Long: `Fetch project-level CI/CD variables from GitLab. You can:
 - Specify a project ID to fetch project variables from a single project
